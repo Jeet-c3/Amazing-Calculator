@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More than a Cal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Audiowide', cursive;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* Prevents scrollbars */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* --- BACKGROUND VIDEO --- */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* --- TITLE --- */
+        .header {
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+        .header span {
+            font-size: 40px;
+            text-shadow: 0 0 10px cyan, 0 0 20px blue;
+            color: aliceblue;
+        }
+        .x-mark {
+            color: white; 
+            text-shadow: 0 0 7px lime;
+            margin-left: 10px;
+        }
+
+        /* --- GLASS PANEL (CONTAINER) --- */
+        .glass-panel {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 2;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* --- INPUTS --- */
+        .input-group h2 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px cyan;
+            text-align: left;
+        }
+        
+        input[type="text"] {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: cyan;
+            border: 1px solid cyan;
+            box-shadow: 0 0 8px cyan;
+            outline: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px cyan;
+        }
+
+        /* Result Input Specifics */
+        #R {
+            background-color: rgba(255, 192, 203, 0.2);
+            color: #ff9ec6;
+            border-color: pink;
+            box-shadow: 0 0 8px pink;
+        }
+
+        /* --- BUTTONS (OPERATORS) --- */
+        .operators {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .op-btn {
+            background-color: rgba(0, 255, 255, 0.1);
+            color: cyan;
+            border: 1px solid cyan;
+            box-shadow: 0 0 5px cyan;
+            font-size: 24px;
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .op-btn:hover {
+            background-color: cyan;
+            color: black;
+            box-shadow: 0 0 20px cyan;
+            transform: scale(1.1);
+        }
+
+        .op-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* --- UI CONTROLS (Bottom Buttons) --- */
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .ui-btn {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid lime;
+            color: lime;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 0 5px lime;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .ui-btn:hover {
+            background-color: lime;
+            color: black;
+            box-shadow: 0 0 15px lime;
+        }
+        
+        .ui-btn.focus-mode {
+            border-color: hotpink;
+            color: hotpink;
+            box-shadow: 0 0 5px hotpink;
+        }
+        .ui-btn.focus-mode:hover {
+            background-color: hotpink;
+            color: white;
+            box-shadow: 0 0 15px hotpink;
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop playsinline id="bg-video">
+        <source src="Things/Chiii hOOOOO.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="header">
+        <span>Anime-Calc</span><span class="x-mark"> X</span>
+    </div>
+
+    <div class="glass-panel">
+        <div class="input-group">
+            <input type="text" id="E1" placeholder="Enter 1st Number">
+        </div>
+        <div class="input-group">
+            <input type="text" id="E2" placeholder="Enter 2nd Number">
+        </div>
+
+        <div class="operators">
+            <input type="button" class="op-btn" value="+" onclick="Plus()">
+            <input type="button" class="op-btn" value="-" onclick="Mi()">
+            <input type="button" class="op-btn" value="x" onclick="Mlu()">
+            <input type="button" class="op-btn" value="/" onclick="Di()">
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="R" placeholder="Result will appear here" readonly>
+        </div>
+
+        <div class="controls">
+            <input type="button" id="Change" class="ui-btn" value="Change Video">
+            <input type="button" id="ToggleSound" class="ui-btn" value="Mute Video">
+            <a href="focus.html" style="text-decoration: none;">
+                <input type="button" class="ui-btn focus-mode" value="Focus Mode">
+            </a>
+        </div>
+    </div>
+
+    <script>
+        var E1 = document.getElementById("E1");
+        var E2 = document.getElementById("E2");
+        var R = document.getElementById("R");
+
+        function Plus() { R.value = Number(E1.value) + Number(E2.value); }
+        function Mi() { R.value = Number(E1.value) - Number(E2.value); }
+        function Mlu() { R.value = Number(E1.value) * Number(E2.value); }
+        function Di() { R.value = Number(E1.value) / Number(E2.value); }
+
+        const bgVideo = document.getElementById("bg-video");
+        const changeBtn = document.getElementById("Change");
+        const soundBtn = document.getElementById("ToggleSound");
+
+        let currentVideo = 0;
+        const videos = ["Things/Chiii hOOOOO.mp4", "Things/1.mp4","Things/2.mp4","Things/3.mp4","Things/4.mp4","Things/5.mp4","Things/6.mp4","Things/7.mp4","Things/8.mp4","Things/9.mp4","Things/10.mp4","Things/11.mp4","Things/12.mp4","Things/13.mp4","Things/14.mp4"];
+
+        window.addEventListener('load', () => {
+            bgVideo.muted = false; 
+            var promise = bgVideo.play();
+
+            if (promise !== undefined) {
+                promise.then(_ => {
+                    soundBtn.value = "Mute Video";
+                }).catch(error => {
+                    console.log("Browser blocked unmuted autoplay. Muting to play video.");
+                    bgVideo.muted = true;
+                    bgVideo.play();
+                    soundBtn.value = "Unmute Video"; 
+                });
+            }
+        });
+
+        changeBtn.onclick = () => {
+            currentVideo = (currentVideo + 1) % videos.length;
+            bgVideo.src = videos[currentVideo]; 
+            bgVideo.load();
+            bgVideo.play();
+        };
+
+        soundBtn.onclick = () => {
+            bgVideo.muted = !bgVideo.muted;
+            soundBtn.value = bgVideo.muted ? "Unmute Video" : "Mute Video";
+        };
+    </script>
+</body>
+</html>
